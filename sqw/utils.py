@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 
 def visualise_graph(G: nx.Graph, after_clique_insertion: bool = False,
                     ax=None, seed: int = 42):
+    """Draw G, or the clique-inserted graph H if after_clique_insertion is True."""
     #just a simple visualisation of the graph G, or the clique-inserted graph H
     if ax is None:
         fig, ax = plt.subplots(figsize=(6, 4))
@@ -48,6 +49,7 @@ def visualise_graph(G: nx.Graph, after_clique_insertion: bool = False,
 
 
 def visualise_circuit(G: nx.Graph, output: str = 'mpl'):
+    """Draw one walk step with Qiskit and return the QuantumCircuit."""
     #draws the circuit using qiskit
     from qiskit import QuantumCircuit
     from qiskit.circuit.library import MCXGate

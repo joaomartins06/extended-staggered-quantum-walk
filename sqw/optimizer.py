@@ -11,12 +11,17 @@ _W_BETA_LOCAL = np.array([[1, 0, 0, 0],
 
 
 def w_beta_gate(theta: float) -> np.ndarray:
+    """Two-qubit gate that acts as exp(-i theta W_beta) on a one-hot edge pair."""
     #this could be done using the same apporach as W_alpha, but for the code I am just going to do like this
     return (np.cos(theta) * np.eye(4, dtype=complex)
             - 1j * np.sin(theta) * _W_BETA_LOCAL)
 
 
 def build_parameterized_gate_list(G: nx.Graph, theta1: float, theta2: float) -> dict:
+    """Gate list of one parameterized step, with the layout of build_gate_list.
+
+    Apply it with apply_parameterized_gates.
+    """
 
     (vertices, qubit_of, clique_qubits, num_qubits, angles_of,
      cross_pairs, _directed) = _compute_layout(G)
@@ -92,6 +97,7 @@ def build_parameterized_gate_list(G: nx.Graph, theta1: float, theta2: float) -> 
 
 
 def apply_parameterized_gates(circ, gates: list):
+    """Apply a gate list from build_parameterized_gate_list to a quimb circuit."""
     for name, target, param, aux in gates:
         if name == 'X':
             circ.apply_gate('X', target)
@@ -116,6 +122,11 @@ def apply_parameterized_gates(circ, gates: list):
 
 
 def build_parameterized_operator(G: nx.Graph, theta1: float, theta2: float) -> np.ndarray:
+    """Return U = exp(-i theta2 W_beta) exp(-i theta1 W_alpha) as a matrix.
+
+    W_alpha and W_beta are the two reflections of the walk. U equals -W at
+    (pi/2, pi/2) and the identity at (pi, pi).
+    """
 
     from .graph import build_hgraph
     hg = build_hgraph(G)
@@ -159,6 +170,10 @@ def build_parameterized_operator(G: nx.Graph, theta1: float, theta2: float) -> n
 
 def optimize_angles(objective, x0=None, method: str = 'COBYLA',
                     n_restarts: int = 1, seed: int = 0, **minimize_kwargs) -> dict:
+    """Minimize objective(theta1, theta2) with scipy, keeping the best restart.
+
+    The first run starts at x0 if it is given. Other runs start at random angles.
+    """
     
     from scipy.optimize import minimize
 

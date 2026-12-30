@@ -23,6 +23,10 @@ def run_walk_numpy(W: np.ndarray, clique_map: dict, node_index: dict,
                    initial_state: np.ndarray, steps: int,
                    plot_cliques: bool = True, plot_nodes: bool = False,
                    items: list | None = None):
+    """Apply W to a statevector `steps` times.
+
+    Return the final state and the list of all states, including the first.
+    """
     
     #this one runs using simply numpy
     state = np.asarray(initial_state, dtype=complex).copy()
@@ -57,6 +61,11 @@ def run_walk_quimb(gates: list, num_qubits: int, index_of: dict,
                    clique_map: dict, initial_state: dict, steps: int,
                    plot_cliques: bool = True, plot_nodes: bool = False,
                    items: list | None = None):
+    """Apply the gate list `steps` times to a matrix product state.
+
+    initial_state maps directed edges to amplitudes. Return the final
+    amplitudes and the list of all steps, as dicts keyed by directed edge.
+    """
     
     #this one runs using quimb, which is a tensor network library
     import quimb.tensor as qtn

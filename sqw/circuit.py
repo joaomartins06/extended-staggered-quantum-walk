@@ -56,6 +56,12 @@ def _compute_layout(G):
 
 
 def build_gate_list(G) -> dict:
+    """Return the gates of one walk step and the qubit layout.
+
+    There is one qubit per directed edge, and the walker is a one-hot state.
+    Each gate is a tuple (name, target, parameter, control or label). W_beta is
+    a set of SWAPs, so one step equals -W on the one-hot states.
+    """
 
     (vertices, qubit_of, clique_qubits, num_qubits, angles_of,
      cross_pairs, _directed) = _compute_layout(G)
@@ -137,6 +143,7 @@ def build_gate_list(G) -> dict:
 
 
 def apply_gates(circ, gates: list):
+    """Apply a gate list from build_gate_list to a quimb circuit, in place."""
     for name, target, param, aux in gates:
         if name == 'X':
             circ.apply_gate('X', target)
@@ -161,6 +168,10 @@ def apply_gates(circ, gates: list):
 
 
 def build_walk_circuit(G, mps: bool = True) -> dict:
+    """Build a quimb circuit with one walk step, applied to the all-zero state.
+
+    With mps=True the state is a matrix product state (CircuitMPS).
+    """
 
     layout = build_gate_list(G)
     CircuitCls = qtn.CircuitMPS if mps else qtn.Circuit

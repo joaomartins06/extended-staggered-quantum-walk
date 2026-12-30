@@ -3,6 +3,11 @@ from .graph import build_hgraph
 
 
 def build_walk_operator(G) -> dict:
+    """Return W = R_beta R_alpha as a dense matrix, with both factors.
+
+    The result also has every key returned by build_hgraph. Row i of the
+    matrices is the directed edge node_list[i].
+    """
     #get the info from the new clique insterted graph
     hgraph = build_hgraph(G)
     clique_map = hgraph['clique_map']

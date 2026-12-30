@@ -19,6 +19,11 @@ def _require_both_directions(G):
 
 
 def build_hgraph(G) -> dict:
+    """Apply clique insertion to G and return the graph H with its index maps.
+
+    Each node (v, u) of H is one directed edge v->u of G. A DiGraph must have
+    both directions of every edge, otherwise a ValueError is raised.
+    """
     #creates the new graph, applying the clique insertion operator
     _require_both_directions(G)
     directed = G.is_directed()
