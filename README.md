@@ -37,7 +37,7 @@ In the circuit, each directed edge is one qubit and the walker is a one-hot stat
 | Karate club, quantum walk modularity | 0.3525 |
 | Karate club, best Louvain modularity over 20 seeds | 0.4198 |
 
-- The circuit error is the largest of three graphs: unweighted, weighted, and directed with asymmetric weights.
+- The circuit error is the largest of three graphs: unweighted, weighted, and directed with asymmetric weights. The last digit depends on the library versions.
 - The karate club graph is used without weights. Nodes 2 and 8 are in the wrong group. Node 11 is left alone and counts as wrong.
 - Louvain [4] gives a higher modularity than the quantum walk.
 - The angle optimizer starts at the standard walk $(\pi/2, \pi/2)$ and finds no improvement on this graph.
