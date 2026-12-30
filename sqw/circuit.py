@@ -1,11 +1,12 @@
 import numpy as np
 import quimb.tensor as qtn
 
-from .graph import _neighbours
+from .graph import _neighbours, _require_both_directions
 
 
 def _compute_layout(G):
-    
+
+    _require_both_directions(G)
     directed = G.is_directed()
     vertices = sorted(G.nodes(), key=lambda x: (str(type(x)), str(x)))
     neighbours_of = {v: _neighbours(G, v) for v in vertices}

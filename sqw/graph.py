@@ -7,8 +7,20 @@ def _neighbours(G, v):
     return sorted(it, key=lambda x: (str(type(x)), str(x)))
 
 
+def _require_both_directions(G):
+    """Raise ValueError if a DiGraph has an edge u->v without v->u."""
+    if not G.is_directed():
+        return
+    for u, v in G.edges():
+        if not G.has_edge(v, u):
+            raise ValueError(
+                f'directed graph has edge {u!r} -> {v!r} but not {v!r} -> {u!r}: '
+                'both directions are required (the weights may differ)')
+
+
 def build_hgraph(G) -> dict:
     #creates the new graph, applying the clique insertion operator
+    _require_both_directions(G)
     directed = G.is_directed()
     H = nx.Graph()
     clique_map: dict = {}
