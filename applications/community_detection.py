@@ -5,6 +5,10 @@ Implements the walk-based community detection procedure: run the walk from the
 high-degree seed set, form the Cesaro-averaged edge-probability vector Pi, then
 apply the classical path-weight procedure to extract communities.
 
+The seed set, the path weight, the extraction procedure and the refinement step
+follow M. S. Rahaman and S. Dutta, "Community detection in network using Szegedy
+quantum walk", arXiv:2601.21152.
+
 The walk operator now comes from sqw.build_walk_operator (verified identical to
 the previous standalone implementation on unweighted graphs).
 """
