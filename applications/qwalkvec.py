@@ -1,8 +1,11 @@
 """
 QWalkVec node embedding via the staggered quantum walk.
 
-Reproduces the QWalkVec construction (Sakamoto et al.) on top of the sqw
-directed walk operator. For each source vertex v0 the graph is reweighted with
+Reproduces the QWalkVec construction on top of the sqw directed walk operator.
+Reference: R. Sato, S. Haruta, K. Saito and M. Kurokawa, "QWalkVec: Node
+Embedding by Quantum Walk", arXiv:2408.08534.
+
+For each source vertex v0 the graph is reweighted with
 node2vec-style p/q biases relative to v0's BFS distances, a directed walk
 operator is built, and the per-vertex probability trajectory is accumulated:
 
